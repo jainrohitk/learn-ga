@@ -3,13 +3,12 @@ name: Test
 
 on: 
   push:
-    branches:
-      - test
-
+  workflow_dispatch:
+    
 
 jobs: 
   artifacts: 
-    runs-on: ubuntu-latest
+    runs-on: github-runner
 
     steps:
       - name: Checkout code
@@ -23,7 +22,7 @@ jobs:
 
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: github-runner
     needs: artifacts
     steps:
       - name: download artifacts
