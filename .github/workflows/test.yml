@@ -36,5 +36,5 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v5
-      - name: Deploy application
+      - name: Deploy application dummy
         run: echo "Deploying application..."
