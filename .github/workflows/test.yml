@@ -8,33 +8,29 @@ on:
 
 
 jobs: 
-  unittest: 
-    runs-on: ${{matrix.os}}
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+  artifacts: 
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code on ${{matrix.os}}
+      - name: Checkout code
         uses: actions/checkout@v5
       
-      - name: Install node on ${{matrix.os}}
-        uses: actions/setup-node@v3
+      - name: upload artifacts
+        uses: actions/upload-artifact@v3
         with:
-          node-version: '24'
-
-      - name: Install dependencies on ${{matrix.os}}
-        run: npm install
-
-      - name: Run tests on ${{matrix.os}}
-        run: npm test
+          name: test-artifacts
+          path: ./src/
 
 
   deploy:
     runs-on: ubuntu-latest
-    needs: unittest
+    needs: artifacts
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-      - name: Deploy application dummy
-        run: echo "Deploying application..."
+      - name: download artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: test-artifacts
+          path: /tmp
+        
+      - name: List downloaded artifacts
+        run: ls -la /tmp

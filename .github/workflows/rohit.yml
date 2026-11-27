@@ -1,8 +1,0 @@
----
-name: rohit
-
-on: push
-
-jobs: 
-  rohit-job:
-    runs-on: windows-2025
