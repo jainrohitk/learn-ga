@@ -21,7 +21,7 @@ jobs:
       - name: Install node on ${{matrix.os}}
         uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version: '24'
 
       - name: Install dependencies on ${{matrix.os}}
         run: npm install
