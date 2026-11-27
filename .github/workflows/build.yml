@@ -10,10 +10,6 @@ on:
       - build
 
   workflow_dispatch: 
-    inputs:
-      example_input:
-        description: 'An example input for the workflow'
-        required: true  
   
 jobs:
 
